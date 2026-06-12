@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Analiza bezrobocia</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #222;
+        }
+
+        .cards {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #e9f1ff;
+            padding: 15px;
+            border-radius: 8px;
+            width: 260px;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 7px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ddd;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/logout">Wyloguj</a>
+
+    <h1>Analiza stopy bezrobocia w Polsce</h1>
+    <p>Zalogowano jako: <strong>{{ username }}</strong></p>
+
+    <p>
+        <strong>Źródło danych:</strong>
+        Główny Urząd Statystyczny - Bank Danych Lokalnych,
+        wskaźnik: stopa bezrobocia rejestrowanego,
+        lata 2015-2025.
+    </p>
+
+    <h2>Podsumowanie analizy</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Najniższe bezrobocie 2025</h3>
+            <p>{{ summary.lowest_region }} - {{ summary.lowest_value }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Najwyższe bezrobocie 2025</h3>
+            <p>{{ summary.highest_region }} - {{ summary.highest_value }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Zmiana w Polsce</h3>
+            <p>{{ summary.start_value }}% → {{ summary.end_value }}%</p>
+            <p>Zmiana: {{ summary.change }} p.p.</p>
+        </div>
+    </div>
+
+    <h2>Wykres 1: Trend bezrobocia w Polsce</h2>
+    <img src="{{ url_for('static', filename='charts/polska_trend.png') }}">
+
+    <h2>Wykres 2: Ranking województw w 2025 roku</h2>
+    <img src="{{ url_for('static', filename='charts/ranking_2025.png') }}">
+
+    <h2>Wykres 3: Średnia stopa bezrobocia w latach 2015-2025</h2>
+    <img src="{{ url_for('static', filename='charts/srednia.png') }}">
+
+    <h2>Wnioski</h2>
+    <ul>
+        <li>W latach 2015-2025 stopa bezrobocia w Polsce spadła z {{ summary.start_value }}% do {{ summary.end_value }}%.</li>
+        <li>Najniższe bezrobocie w 2025 roku odnotowano w województwie {{ summary.lowest_region }}.</li>
+        <li>Najwyższe bezrobocie w 2025 roku odnotowano w województwie {{ summary.highest_region }}.</li>
+        <li>Dane pokazują wyraźne różnice regionalne pomiędzy województwami.</li>
+    </ul>
+
+    <h2>Tabela danych</h2>
+
+    <table>
+        <tr>
+            <th>Region</th>
+            {% for year in years %}
+                <th>{{ year }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in table_data %}
+        <tr>
+            <td>{{ row.Nazwa }}</td>
+            {% for year in years %}
+                <td>{{ row[year] }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>

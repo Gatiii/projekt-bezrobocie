@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie - Analiza bezrobocia</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e9f1ff, #f7f9fc);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            width: 360px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: #2f6fed;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #245ac0;
+        }
+
+        .error {
+            background-color: #ffe2e2;
+            color: #b00020;
+            padding: 10px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .hint {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>Logowanie</h1>
+        <p class="subtitle">Analiza stopy bezrobocia w Polsce</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Login:</label>
+            <input type="text" name="username" placeholder="Wpisz login" required>
+
+            <label>Hasło:</label>
+            <input type="password" name="password" placeholder="Wpisz hasło" required>
+
+            <button type="submit">Zaloguj</button>
+        </form>
+
+        <div class="hint">
+            Konto testowe: admin / admin123
+        </div>
+    </div>
+</body>
+</html>
